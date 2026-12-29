@@ -44,8 +44,8 @@ export default function Services() {
     <InteriorHero label="Two ways we help"
       title={<>Personal branding &amp; <em>client acquisition.</em></>}
       intro="Start with either one. When you use both, your public presence gives prospects a reason to trust the message that reaches them."
-      action="Discuss your requirements" href={consult("both")} image="conversation"
-      alt="Two professionals discussing strategy and business growth"/>
+      action="Discuss your requirements" href={consult("both")} image="personal-branding"
+      alt="Founder at a laptop surrounded by connected personal branding, LinkedIn presence, video, and growth insights"/>
 
     <section className="wrap section-pad" data-reveal="">
       <Label>Core services</Label>

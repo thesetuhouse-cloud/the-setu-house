@@ -3438,3 +3438,27 @@ p+p {
 }
 
 .inside-image.collaboration img { object-position: center center; }
+
+/* Uncropped full-visibility framing for Personal Branding photography */
+.service-image.contain-photo {
+  aspect-ratio: 1672 / 941;
+  background: transparent;
+}
+.service-image.contain-photo img {
+  object-fit: contain;
+  object-position: center center;
+  width: 100%;
+  height: 100%;
+}
+.inside-image.personal-branding {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+}
+.inside-image.personal-branding img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}

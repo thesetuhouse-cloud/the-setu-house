@@ -9,14 +9,22 @@ export const metadata = pageMeta("/", "The Setu House",
 const services = [
   {
     icon: UserRound,
-    image: "voice",
-    alt: "Senior executive in a tailored blazer representing personal branding and leadership visibility",
+    src: "/images/personal-branding.jpg",
+    srcSet: "/images/personal-branding-sm.jpg 850w, /images/personal-branding.jpg 1672w",
+    width: 1672,
+    height: 941,
+    contain: true,
+    alt: "Founder at a laptop surrounded by connected personal branding, LinkedIn presence, video, and growth insights",
     title: "Personal branding and public presence",
     copy: "For founders, CEOs, directors, business owners and experts who have the experience but not the time to show it.",
   },
   {
     icon: Target,
-    image: "conversation",
+    src: "/images/conversation.webp",
+    srcSet: "/images/conversation-sm.webp 850w, /images/conversation.webp 1536w",
+    width: 1536,
+    height: 1024,
+    contain: false,
     alt: "Two professionals in a thoughtful B2B strategy conversation over a notebook",
     title: "Client acquisition and business growth",
     copy: "For B2B and B2C businesses that want the right customers, not a longer contact list.",
@@ -83,12 +91,12 @@ export default function Home() {
       <Label>Two ways we help</Label>
       <h2>Presence and <em>client growth.</em></h2>
       <div className="service-pair">
-        {services.map(({ icon: Icon, image, alt, title, copy }) => <a className="service" href="/services" key={title}>
-          <div className="service-image">
-            <img src={`/images/${image}.webp`}
-              srcSet={`/images/${image}-sm.webp 850w, /images/${image}.webp 1536w`}
+        {services.map(({ icon: Icon, src, srcSet, width, height, contain, alt, title, copy }) => <a className="service" href="/services" key={title}>
+          <div className={`service-image ${contain ? "contain-photo" : ""}`}>
+            <img src={src}
+              srcSet={srcSet}
               sizes="(max-width: 740px) 90vw, 42vw"
-              loading="lazy" width="1536" height="1024" alt={alt}/>
+              loading="lazy" width={width} height={height} alt={alt}/>
           </div>
           <h3><Icon size={20} style={{display:"inline", verticalAlign:"-3px", marginRight:"0.45rem", color:"var(--teal)"}} aria-hidden="true"/>{title}</h3>
           <p>{copy}</p>
