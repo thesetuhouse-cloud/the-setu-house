@@ -6,7 +6,13 @@ export type AirtableConfig = {
   tableName: string;
 };
 
-export function airtableConfig(env: Cloudflare.Env): AirtableConfig | null {
+export type AirtableEnvironment = {
+  AIRTABLE_ACCESS_TOKEN?: string;
+  AIRTABLE_BASE_ID?: string;
+  AIRTABLE_TABLE_NAME?: string;
+};
+
+export function airtableConfig(env: AirtableEnvironment): AirtableConfig | null {
   if (!env.AIRTABLE_ACCESS_TOKEN) return null;
   return {
     accessToken: env.AIRTABLE_ACCESS_TOKEN,

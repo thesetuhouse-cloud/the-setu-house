@@ -3,12 +3,11 @@ import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
-import { sites } from "./scripts/vite/sites-vite-plugin";
-import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
+const isVercel = process.env.VERCEL === "1" || process.env.NITRO_PRESET === "vercel";
 const { d1, r2 } = hostingConfig;
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
@@ -40,9 +39,17 @@ const localBindingConfig = {
 export default defineConfig(async ({ command }) => {
   configureToolEnvironment(process.cwd());
 
+  if (isVercel) {
+    const { nitro } = await import("nitro/vite");
+    return {
+      plugins: [vinext(), nitro()],
+    };
+  }
+
+  const { sites } = await import("./scripts/vite/sites-vite-plugin");
+  const { connectorPreview } = await import("./scripts/vite/connector-preview-plugin.mjs");
   // Wrangler snapshots its log path while the Cloudflare plugin is imported.
   const { cloudflare } = await import("@cloudflare/vite-plugin");
-
   return {
     server: {
       ...(managedLinux

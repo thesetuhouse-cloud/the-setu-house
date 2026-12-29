@@ -1,6 +1,6 @@
-import { env } from "cloudflare:workers";
 import { desc } from "drizzle-orm";
-import { requireChatGPTUser } from "@/app/chatgpt-auth";
+import { redirect } from "next/navigation";
+import { hasInboxSession } from "@/app/inbox-auth";
 import { getDb } from "@/db";
 import { enquiries } from "@/db/schema";
 import { interests, isInterest } from "@/lib/enquiry";
@@ -10,20 +10,15 @@ export const dynamic = "force-dynamic";
 export const metadata = {title: "Enquiries | The Setu House", robots: { index: false, follow: false }};
 
 export default async function Inbox({searchParams}: {searchParams: Promise<{page?:string}>}) {
-  const user = await requireChatGPTUser("/enquiries");
-  const owner = env.ENQUIRY_OWNER_EMAIL?.trim().toLowerCase();
-  if (!owner || user.email.trim().toLowerCase() !== owner) {
-    return <section className="wrap section-pad intro">
-      <h1>Private inbox</h1>
-      <p>Only the site owner can view enquiries.</p>
-      <a href="/" className="button navy">Return home</a>
-    </section>;
-  }
+  if (!await hasInboxSession()) redirect("/enquiries/login");
   const page = Math.min(1000000, Math.max(1, parseInt((await searchParams).page || "1", 10) || 1));
   const rows = await getDb().select().from(enquiries).orderBy(desc(enquiries.createdAt),desc(enquiries.id)).limit(26).offset((page-1)*25);
   return <section className="wrap section-pad inbox">
     <Label>Private inbox</Label>
     <h1>Enquiries</h1>
+    <form action="/api/enquiries/logout" method="post">
+      <button className="button navy" type="submit">Sign out</button>
+    </form>
     {rows.length === 0 && <p>No enquiries on this page.</p>}
     {rows.slice(0,25).map(row => <details key={row.id}>
       <summary><strong>{row.name}</strong> {isInterest(row.service) && interests[row.service]}

@@ -3,7 +3,6 @@ import { getDb } from "@/db";
 import { enquiries } from "@/db/schema";
 import { validate } from "@/lib/enquiry";
 import { airtableConfig, createAirtableEnquiry } from "@/lib/airtable";
-import { env } from "cloudflare:workers";
 
 const reply = (body: object, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -40,7 +39,11 @@ export async function POST(request: Request) {
     // The browser retains its submission ID on a network retry.
     await db.insert(enquiries).values({ id: body.id, createdAt: now, ...data })
       .onConflictDoNothing({ target: enquiries.id });
-    const airtable = airtableConfig(env);
+    const airtable = airtableConfig({
+      AIRTABLE_ACCESS_TOKEN: process.env.AIRTABLE_ACCESS_TOKEN,
+      AIRTABLE_BASE_ID: process.env.AIRTABLE_BASE_ID,
+      AIRTABLE_TABLE_NAME: process.env.AIRTABLE_TABLE_NAME,
+    });
     if (airtable) {
       try {
         await createAirtableEnquiry(airtable, body.id, now, data);
@@ -50,7 +53,8 @@ export async function POST(request: Request) {
       }
     }
     return reply({ received: true }, 201);
-  } catch {
+  } catch (error) {
+    console.error("Enquiry could not be saved", error);
     return reply({ error: "We couldn’t save your enquiry. Your answers are still here. Please try again shortly." }, 503);
   }
 }
