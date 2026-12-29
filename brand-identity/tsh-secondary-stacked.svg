@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="720" height="480" role="img" aria-label="The Setu House secondary stacked logo">
+  <title>The Setu House — Secondary Stacked Logo</title>
+  <rect width="360" height="240" fill="#FAF9F5"/>
+  <g transform="translate(120,24)">
+    <path d="M20 20H80V35H35V68H20Z" fill="#13263A"/>
+    <path d="M100 100H40V85H85V52H100Z" fill="#13263A"/>
+    <rect x="44" y="53" width="32" height="14" fill="#B78F50"/>
+  </g>
+  <text x="180" y="182" text-anchor="middle" fill="#13263A" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="400" letter-spacing="2.2">THE SETU</text>
+  <text x="180" y="208" text-anchor="middle" fill="#226964" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="7.5">HOUSE</text>
+</svg>

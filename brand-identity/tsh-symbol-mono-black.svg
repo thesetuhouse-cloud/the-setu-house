@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" role="img" aria-label="The Setu House symbol — monochrome black">
+  <title>The Setu House — Standalone Symbol (Solid Black)</title>
+  <rect width="120" height="120" fill="#FFFFFF"/>
+  <path d="M20 20H80V35H35V68H20Z" fill="#000000"/>
+  <path d="M100 100H40V85H85V52H100Z" fill="#000000"/>
+  <rect x="44" y="53" width="32" height="14" fill="#000000"/>
+</svg>

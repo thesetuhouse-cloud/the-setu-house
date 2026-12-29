@@ -1,0 +1,5 @@
+.local-login { margin: 0 auto; max-width: 33rem; }
+.local-login h1 { font-size: clamp(2.8rem, 5vw, 4.1rem); margin: 1.25rem 0 1rem; }
+.local-login p { margin-bottom: 1.6rem; }
+.local-login .button { margin-top: 1.4rem; }
+.local-login .field input { background: var(--ivory); }

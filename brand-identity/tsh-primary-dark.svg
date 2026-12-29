@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="1120" height="240" role="img" aria-label="The Setu House primary logo — dark navy">
+  <title>The Setu House — Primary Horizontal Logo (Dark Navy)</title>
+  <rect width="560" height="120" fill="#13263A"/>
+  <g transform="translate(18,12) scale(0.8)">
+    <path d="M20 20H80V35H35V68H20Z" fill="#FAF9F5"/>
+    <path d="M100 100H40V85H85V52H100Z" fill="#FAF9F5"/>
+    <rect x="44" y="53" width="32" height="14" fill="#B78F50"/>
+  </g>
+  <line x1="126" y1="30" x2="126" y2="90" stroke="#2D465E" stroke-width="1.5"/>
+  <text x="150" y="61" fill="#FAF9F5" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="400" letter-spacing="1.8">THE SETU</text>
+  <text x="152" y="88" fill="#B78F50" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="7.2">HOUSE</text>
+</svg>

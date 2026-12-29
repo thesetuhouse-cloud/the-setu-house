@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /enquiries
+Sitemap: https://the-setu-house.fleecydrum256.chatgpt.site/sitemap.xml
