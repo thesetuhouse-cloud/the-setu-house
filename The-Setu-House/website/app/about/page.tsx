@@ -9,8 +9,8 @@ export default function About() {
     <InteriorHero label="Why we exist"
       title={<>A setu is <em>a bridge.</em></>}
       intro="We exist to close the distance between what you can do and the people who should know about it."
-      action="See why The Setu House" href="#why-us" image="bridge"
-      alt="A single figure crossing a sculptural bridge above the water"/>
+      action="See why The Setu House" href="#why-us" image="collaboration"
+      alt="Two strategists collaborating over a notebook in a sunlit studio"/>
 
     <AsideText heading={<>Good work doesn’t always <em>speak for itself.</em></>}>
       <p>Many capable people are hard to find online, and many sound businesses reach the wrong prospects with generic messages.</p>

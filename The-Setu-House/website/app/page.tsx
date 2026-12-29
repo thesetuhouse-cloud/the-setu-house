@@ -9,11 +9,15 @@ export const metadata = pageMeta("/", "The Setu House",
 const services = [
   {
     icon: UserRound,
+    image: "voice",
+    alt: "Senior executive in a tailored blazer representing personal branding and leadership visibility",
     title: "Personal branding and public presence",
     copy: "For founders, CEOs, directors, business owners and experts who have the experience but not the time to show it.",
   },
   {
     icon: Target,
+    image: "conversation",
+    alt: "Two professionals in a thoughtful B2B strategy conversation over a notebook",
     title: "Client acquisition and business growth",
     copy: "For B2B and B2C businesses that want the right customers, not a longer contact list.",
   },
@@ -78,12 +82,18 @@ export default function Home() {
     <section className="wrap section-pad services" data-reveal="">
       <Label>Two ways we help</Label>
       <h2>Presence and <em>client growth.</em></h2>
-      <div className="proof-grid">
-        {services.map(({ icon: Icon, title, copy }) => <article className="pillar-card" key={title}>
-          <Icon className="pillar-icon" aria-hidden="true" />
-          <h3>{title}</h3>
+      <div className="service-pair">
+        {services.map(({ icon: Icon, image, alt, title, copy }) => <a className="service" href="/services" key={title}>
+          <div className="service-image">
+            <img src={`/images/${image}.webp`}
+              srcSet={`/images/${image}-sm.webp 850w, /images/${image}.webp 1536w`}
+              sizes="(max-width: 740px) 90vw, 42vw"
+              loading="lazy" width="1536" height="1024" alt={alt}/>
+          </div>
+          <h3><Icon size={20} style={{display:"inline", verticalAlign:"-3px", marginRight:"0.45rem", color:"var(--teal)"}} aria-hidden="true"/>{title}</h3>
           <p>{copy}</p>
-        </article>)}
+          <span className="text-link">Explore service <ArrowRight size={15} aria-hidden="true"/></span>
+        </a>)}
       </div>
       <p className="section-lead">Start with either one. When you use both, your public presence gives prospects a reason to trust the message that reaches them.</p>
       <div className="section-link-row">

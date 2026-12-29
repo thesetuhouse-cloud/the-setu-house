@@ -122,11 +122,20 @@ export function Process({ sections, group, label, title, text, ordered = true }:
   </section>;
 }
 
-export type Photo = "voice" | "conversation" | "bridge";
+export type Photo = "voice" | "conversation" | "bridge" | "collaboration" | "research";
+
+const photoExt: Record<Photo, string> = {
+  voice: "webp",
+  conversation: "webp",
+  bridge: "webp",
+  collaboration: "jpg",
+  research: "jpg",
+};
 
 export function InteriorHero({ label, title, intro, action, href, image, alt }: {
   label: string, title: ReactNode, intro: string, action: string, href: string, image: Photo, alt: string
 }) {
+  const ext = photoExt[image];
   return <section className="inside-hero">
     <div className="wrap inside-grid">
       <div className="intro">
@@ -136,8 +145,8 @@ export function InteriorHero({ label, title, intro, action, href, image, alt }: 
         <a className="button primary" href={href}>{action}</a>
       </div>
       <div className={`inside-image ${image}`}>
-        <img alt={alt} src={`/images/${image}.webp`} fetchPriority="high"
-          srcSet={`/images/${image}-sm.webp 850w, /images/${image}.webp ${image === "bridge" ? 1923 : 1536}w`}
+        <img alt={alt} src={`/images/${image}.${ext}`} fetchPriority="high"
+          srcSet={`/images/${image}-sm.${ext} 850w, /images/${image}.${ext} ${image === "bridge" ? 1923 : 1536}w`}
           sizes={image === "bridge" ? "100vw" : "(max-width: 760px) 100vw, 48vw"} />
       </div>
     </div>

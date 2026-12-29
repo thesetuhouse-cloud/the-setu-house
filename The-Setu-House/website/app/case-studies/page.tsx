@@ -9,8 +9,8 @@ export default function Approach() {
     <InteriorHero label="How we work"
       title={<>Research first. <em>Clear execution.</em></>}
       intro="Strategy comes before posting or prospecting. No fixed packages—the scope follows your goals, and you see what was done, what happened and what changes next."
-      action="Discuss your requirements" href={bookHref} image="voice"
-      alt="Reviewing positioning and campaign execution steps"/>
+      action="Discuss your requirements" href={bookHref} image="research"
+      alt="Strategist planning market research and positioning notes at a sunlit desk"/>
 
     <Process group="personal-branding-steps" label="Personal branding" title={<>Five steps to a <em>visible voice.</em></>}
       sections={[
