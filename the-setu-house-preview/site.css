@@ -3284,14 +3284,13 @@ p+p {
 /* Progressive SVG construction transitions */
 .svg-gap-noise {
   opacity: 0.9;
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
-.has-deck .svg-gap-noise {
-  opacity: 0.12;
-  transform: translateY(6px);
-}
+.has-piers .svg-gap-noise,
+.has-deck .svg-gap-noise,
 .has-complete .svg-gap-noise {
   opacity: 0;
+  transform: translateY(6px);
 }
 
 .svg-piers,
