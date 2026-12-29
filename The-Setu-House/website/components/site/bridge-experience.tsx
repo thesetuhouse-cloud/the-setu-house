@@ -217,8 +217,8 @@ export function BridgeExperience() {
 
                 {/* Stage 6: Completed Setu Keystone */}
                 <g className="svg-complete">
-                  <rect x="336" y="72" width="88" height="28" rx="14" fill="#13263A"/>
-                  <text x="380" y="90" fill="#FAF9F5" fontSize="11" fontWeight="700" textAnchor="middle" letterSpacing="1">SETU COMPLETE</text>
+                  <rect x="306" y="70" width="148" height="30" rx="15" fill="#13263A"/>
+                  <text x="380" y="89" fill="#FAF9F5" fontSize="11" fontWeight="700" textAnchor="middle" letterSpacing="1">SETU COMPLETE</text>
                   <line x1="380" y1="100" x2="380" y2="128" stroke="#B78F50" strokeWidth="2" strokeDasharray="3 3"/>
                 </g>
               </svg>
