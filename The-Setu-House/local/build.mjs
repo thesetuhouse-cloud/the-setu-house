@@ -16,6 +16,8 @@ const common = {
   alias: {
     '@': resolve(root, 'website'),
     'next/navigation': resolve(root, 'local/navigation.tsx'),
+    'react': resolve(root, 'node_modules/react'),
+    'react-dom': resolve(root, 'node_modules/react-dom'),
   },
   logLevel: 'info'
 };

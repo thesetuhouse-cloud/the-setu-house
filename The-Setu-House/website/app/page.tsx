@@ -61,6 +61,19 @@ export default function Home() {
       </div>
     </section>
 
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">
+        {[0, 1].map(loop => <div className="ticker-group" key={loop}>
+          <span>Personal Branding</span><span className="ticker-dot"/>
+          <span>Client Acquisition</span><span className="ticker-dot"/>
+          <span>Research First</span><span className="ticker-dot"/>
+          <span>Executive Visibility</span><span className="ticker-dot"/>
+          <span>LinkedIn &amp; Email Outreach</span><span className="ticker-dot"/>
+          <span>Done For You</span><span className="ticker-dot"/>
+        </div>)}
+      </div>
+    </div>
+
     <section className="wrap section-pad services" data-reveal="">
       <Label>Two ways we help</Label>
       <h2>Presence and <em>client growth.</em></h2>
