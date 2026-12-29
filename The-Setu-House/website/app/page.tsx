@@ -1,4 +1,5 @@
 import { Calendar, UserRound, Target, ArrowRight } from "lucide-react";
+import { BridgeExperience } from "@/components/site/bridge-experience";
 import { CloseSection, Label, Principles, Process } from "@/components/site/shared";
 import { bookHref, isExternalBooking, pageMeta } from "@/lib/site";
 
@@ -89,6 +90,8 @@ export default function Home() {
         <a className="text-link" href="/services">See full service details <ArrowRight size={16} aria-hidden="true" /></a>
       </div>
     </section>
+
+    <BridgeExperience />
 
     <section className="soft" data-reveal="">
       <div className="wrap section-pad">

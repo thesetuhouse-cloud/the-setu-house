@@ -55,5 +55,47 @@
       }
     });
   }
+  var bridgeSection = document.getElementById('how-we-bridge');
+  if (bridgeSection) {
+    var stageCard = bridgeSection.querySelector('[data-bridge-stage]');
+    var sceneCards = Array.prototype.slice.call(bridgeSection.querySelectorAll('[data-bridge-scene]'));
+    var stepLabel = bridgeSection.querySelector('.stage-step');
+    var phaseLabel = bridgeSection.querySelector('.stage-phase');
+    var meterBar = bridgeSection.querySelector('.stage-meter span');
+    var phases = ['The Gap','The Understanding','The Research','The Connection','The Conversation','The Opportunity'];
+    function updateBridge() {
+      var mid = window.innerHeight * 0.48;
+      var active = 0;
+      for (var i = 0; i < sceneCards.length; i++) {
+        if (sceneCards[i].getBoundingClientRect().top <= mid) active = i;
+      }
+      sceneCards.forEach(function(c, idx){ c.classList.toggle('is-active', idx === active); });
+      if (stageCard) {
+        stageCard.classList.toggle('has-piers', active >= 1);
+        stageCard.classList.toggle('has-arches', active >= 2);
+        stageCard.classList.toggle('has-deck', active >= 3);
+        stageCard.classList.toggle('has-flow', active >= 4);
+        stageCard.classList.toggle('has-complete', active >= 5);
+      }
+      if (stepLabel) stepLabel.textContent = 'Stage 0' + (active + 1) + ' / 06';
+      if (phaseLabel) phaseLabel.textContent = phases[active] || '';
+      if (meterBar && sceneCards.length) {
+        var first = sceneCards[0].getBoundingClientRect();
+        var last = sceneCards[sceneCards.length - 1].getBoundingClientRect();
+        var start = first.top + window.scrollY - window.innerHeight * 0.55;
+        var end = last.top + window.scrollY - window.innerHeight * 0.35;
+        var pct = end > start ? Math.min(1, Math.max(0.08, (window.scrollY - start) / (end - start))) : 1;
+        meterBar.style.transform = 'scaleX(' + pct + ')';
+      }
+    }
+    if (reduced) {
+      if (stageCard) stageCard.classList.add('has-piers','has-arches','has-deck','has-flow','has-complete');
+      if (meterBar) meterBar.style.transform = 'scaleX(1)';
+    } else {
+      updateBridge();
+      window.addEventListener('scroll', updateBridge, { passive: true });
+      window.addEventListener('resize', updateBridge, { passive: true });
+    }
+  }
 })();
 </script></body></html>
