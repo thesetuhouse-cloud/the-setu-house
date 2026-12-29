@@ -11,7 +11,7 @@ export default function ClientAcquisition() {
     <InteriorHero label="Client acquisition"
       title={<>Reach the <em>right buyers.</em></>}
       intro="We help B2B and B2C businesses identify likely customers, start relevant conversations and decide which opportunities deserve follow-up."
-      action="Discuss client acquisition" href={contact} image="conversation" alt="A business owner listening to a potential client"/>
+      action="Discuss client acquisition" href={contact} image="client-acquisition" alt="Illustrated arches show the journey from business discovery to customer conversations and client meetings"/>
     <AsideText heading={<>Who actually <em>needs your offer?</em></>}>
       <p>A list of names can tell you who fits a job title or lives in a city. It tells you very little about who has a problem you can solve, who makes the decision or why they might act now.</p>
       <p>That’s where we start. Together we define what makes an enquiry worth pursuing, then use research and real responses to decide where to spend time.</p>
