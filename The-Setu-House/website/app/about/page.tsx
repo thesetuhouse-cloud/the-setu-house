@@ -10,7 +10,7 @@ export default function About() {
       title={<>A setu is <em>a bridge.</em></>}
       intro="We exist to close the distance between what you can do and the people who should know about it."
       action="See why The Setu House" href="#why-us" image="collaboration"
-      alt="Two strategists collaborating over a notebook in a sunlit studio"/>
+      alt="A glowing architectural bridge connecting a workspace of expertise on the left to an audience of people on the right"/>
 
     <AsideText heading={<>Good work doesn’t always <em>speak for itself.</em></>}>
       <p>Many capable people are hard to find online, and many sound businesses reach the wrong prospects with generic messages.</p>
